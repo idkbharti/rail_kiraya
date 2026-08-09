@@ -1,271 +1,290 @@
 <!DOCTYPE html>
-<html lang="en">
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Rail Kiraya - Smart Train Fare Calculator</title>
-    <meta name="description" content="Calculate standard, difference, excess, and luggage fares instantly with Rail Kiraya. The ultimate tool for railway ticketing metrics.">
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600;800&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet">
-    <style>
-        :root {
-            --primary: #2563EB;
-            --primary-glow: rgba(37, 99, 235, 0.4);
-            --bg-dark: #0F172A;
-            --text-light: #F8FAFC;
-            --text-muted: #94A3B8;
-        }
 
-        * {
-            margin: 0;
-            padding: 0;
-            box-sizing: border-box;
-        }
-
-        body {
-            font-family: 'Outfit', sans-serif;
-            background-color: var(--bg-dark);
-            color: var(--text-light);
-            line-height: 1.6;
-            overflow-x: hidden;
-            min-height: 100vh;
-            display: flex;
-            flex-direction: column;
-        }
-
-        /* Abstract Gradient Background */
-        .glow-bg {
-            position: fixed;
-            top: 0;
-            left: 0;
-            width: 100vw;
-            height: 100vh;
-            z-index: -1;
-            background: 
-                radial-gradient(circle at 15% 50%, rgba(37, 99, 235, 0.15), transparent 50%),
-                radial-gradient(circle at 85% 30%, rgba(14, 165, 233, 0.1), transparent 50%);
-            filter: blur(80px);
-        }
-
-        nav {
-            padding: 2rem 5%;
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-        }
-
-        .logo {
-            font-family: 'JetBrains Mono', monospace;
-            font-size: 1.5rem;
-            font-weight: 700;
-            letter-spacing: -1px;
-            display: flex;
-            align-items: center;
-            gap: 10px;
-        }
-
-        .logo span {
-            color: var(--primary);
-        }
-
-        .hero {
-            flex: 1;
-            display: flex;
-            flex-direction: column;
-            justify-content: center;
-            align-items: center;
-            text-align: center;
-            padding: 4rem 1rem;
-            max-width: 900px;
-            margin: 0 auto;
-        }
-
-        .tagline {
-            background: rgba(255, 255, 255, 0.1);
-            border: 1px solid rgba(255, 255, 255, 0.1);
-            padding: 8px 16px;
-            border-radius: 50px;
-            font-size: 0.9rem;
-            font-weight: 600;
-            margin-bottom: 2rem;
-            backdrop-filter: blur(10px);
-            animation: fadeInDown 1s ease;
-        }
-
-        h1 {
-            font-size: clamp(3rem, 8vw, 5rem);
-            font-weight: 800;
-            line-height: 1.1;
-            margin-bottom: 1.5rem;
-            background: linear-gradient(135deg, #fff 0%, #a5b4fc 100%);
-            -webkit-background-clip: text;
-            -webkit-text-fill-color: transparent;
-            animation: fadeInUp 1s ease 0.2s both;
-        }
-
-        p.subtitle {
-            font-size: 1.25rem;
-            color: var(--text-muted);
-            max-width: 600px;
-            margin-bottom: 3rem;
-            animation: fadeInUp 1s ease 0.4s both;
-        }
-
-        .cta-container {
-            display: flex;
-            gap: 1.5rem;
-            animation: fadeInUp 1s ease 0.6s both;
-        }
-
-        .btn {
-            padding: 1rem 2.5rem;
-            border-radius: 12px;
-            font-size: 1.1rem;
-            font-weight: 600;
-            text-decoration: none;
-            transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
-            cursor: pointer;
-        }
-
-        .btn-primary {
-            background: var(--primary);
-            color: white;
-            border: none;
-            box-shadow: 0 10px 25px -5px var(--primary-glow);
-        }
-
-        .btn-primary:hover {
-            transform: translateY(-3px);
-            box-shadow: 0 20px 35px -5px var(--primary-glow);
-            background: #1d4ed8;
-        }
-
-        .btn-secondary {
-            background: transparent;
-            color: var(--text-light);
-            border: 1px solid rgba(255, 255, 255, 0.2);
-            backdrop-filter: blur(10px);
-        }
-
-        .btn-secondary:hover {
-            background: rgba(255, 255, 255, 0.05);
-            border-color: rgba(255, 255, 255, 0.4);
-        }
-
-        /* Features Grid */
-        .features {
-            display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
-            gap: 2rem;
-            padding: 4rem 5%;
-            max-width: 1200px;
-            margin: 0 auto;
-            width: 100%;
-        }
-
-        .feature-card {
-            background: rgba(255, 255, 255, 0.03);
-            border: 1px solid rgba(255, 255, 255, 0.05);
-            padding: 2rem;
-            border-radius: 20px;
-            transition: transform 0.3s ease, border-color 0.3s ease;
-            backdrop-filter: blur(10px);
-        }
-
-        .feature-card:hover {
-            transform: translateY(-5px);
-            border-color: rgba(37, 99, 235, 0.3);
-            background: rgba(255, 255, 255, 0.05);
-        }
-
-        .feature-icon {
-            font-size: 2.5rem;
-            margin-bottom: 1.5rem;
-        }
-
-        .feature-card h3 {
-            font-size: 1.5rem;
-            margin-bottom: 1rem;
-            font-weight: 600;
-        }
-
-        .feature-card p {
-            color: var(--text-muted);
-            font-size: 1rem;
-        }
-
-        footer {
-            text-align: center;
-            padding: 2rem;
-            color: var(--text-muted);
-            font-size: 0.9rem;
-            border-top: 1px solid rgba(255, 255, 255, 0.05);
-            margin-top: auto;
-        }
-
-        /* Animations */
-        @keyframes fadeInDown {
-            from { opacity: 0; transform: translateY(-20px); }
-            to { opacity: 1; transform: translateY(0); }
-        }
-
-        @keyframes fadeInUp {
-            from { opacity: 0; transform: translateY(20px); }
-            to { opacity: 1; transform: translateY(0); }
+<html class="light" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Rail Kiraya - App Features</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&amp;family=JetBrains+Mono:wght@400;500;600;700;800&amp;family=Manrope:wght@600;700;800&amp;display=swap" rel="stylesheet"/>
+<style>
+        .material-symbols-outlined {
+            font-family: 'Material Symbols Outlined';
+            font-weight: normal;
+            font-style: normal;
+            font-size: 24px;
+            line-height: 1;
+            letter-spacing: normal;
+            text-transform: none;
+            display: inline-block;
+            white-space: nowrap;
+            word-wrap: normal;
+            direction: ltr;
+            -webkit-font-feature-settings: 'liga';
+            -webkit-font-smoothing: antialiased;
         }
     </style>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    "colors": {
+                        "on-primary-fixed": "#250059",
+                        "error-container": "#ffdad6",
+                        "surface-container-lowest": "#ffffff",
+                        "tertiary-fixed-dim": "#44ddc1",
+                        "on-error": "#ffffff",
+                        "primary-fixed": "#ebddff",
+                        "on-secondary-fixed-variant": "#484551",
+                        "surface-tint": "#6f43c0",
+                        "error": "#ba1a1a",
+                        "on-primary-fixed-variant": "#5727a6",
+                        "inverse-primary": "#d3bbff",
+                        "secondary-container": "#e6e0ef",
+                        "on-tertiary-fixed": "#00201a",
+                        "on-secondary": "#ffffff",
+                        "surface-dim": "#dcd9d9",
+                        "tertiary-container": "#006254",
+                        "tertiary": "#00483d",
+                        "on-error-container": "#93000a",
+                        "background": "#fcf9f8",
+                        "surface-container-highest": "#e5e2e1",
+                        "secondary-fixed-dim": "#c9c4d3",
+                        "on-tertiary-fixed-variant": "#005145",
+                        "on-surface": "#1c1b1b",
+                        "primary": "#4f1c9e",
+                        "on-secondary-fixed": "#1c1a25",
+                        "on-primary": "#ffffff",
+                        "secondary": "#605d69",
+                        "surface-container": "#f0eded",
+                        "outline": "#7b7484",
+                        "on-background": "#1c1b1b",
+                        "surface-container-high": "#eae7e7",
+                        "on-secondary-container": "#66636f",
+                        "on-tertiary-container": "#4ce3c7",
+                        "surface": "#fcf9f8",
+                        "on-primary-container": "#d8c2ff",
+                        "on-surface-variant": "#4a4453",
+                        "surface-container-low": "#f6f3f2",
+                        "primary-fixed-dim": "#d3bbff",
+                        "primary-container": "#673ab7",
+                        "on-tertiary": "#ffffff",
+                        "inverse-surface": "#313030",
+                        "surface-bright": "#fcf9f8",
+                        "inverse-on-surface": "#f3f0ef",
+                        "secondary-fixed": "#e6e0ef",
+                        "surface-variant": "#e5e2e1",
+                        "outline-variant": "#ccc3d5",
+                        "tertiary-fixed": "#68fadd"
+                    },
+                    "borderRadius": {
+                        "DEFAULT": "0.25rem",
+                        "lg": "0.5rem",
+                        "xl": "0.75rem",
+                        "full": "9999px"
+                    },
+                    "spacing": {
+                        "2xl": "64px",
+                        "xs": "4px",
+                        "sm": "8px",
+                        "lg": "24px",
+                        "base": "4px",
+                        "gutter": "24px",
+                        "margin-mobile": "16px",
+                        "margin-desktop": "48px",
+                        "md": "16px",
+                        "xl": "40px"
+                    },
+                    "fontFamily": {
+                        "headline-lg": ["manrope"],
+                        "headline-lg-mobile": ["manrope"],
+                        "headline-md": ["manrope"],
+                        "label-md": ["'JetBrains Mono'", "monospace"],
+                        "display-lg": ["manrope"],
+                        "label-sm": ["'JetBrains Mono'", "monospace"],
+                        "body-md": ["inter"],
+                        "body-lg": ["inter"],
+                        "body-sm": ["inter"]
+                    },
+                    "fontSize": {
+                        "headline-lg": ["32px", { "lineHeight": "40px", "letterSpacing": "-0.01em", "fontWeight": "700" }],
+                        "headline-lg-mobile": ["24px", { "lineHeight": "32px", "fontWeight": "700" }],
+                        "headline-md": ["24px", { "lineHeight": "32px", "fontWeight": "600" }],
+                        "label-md": ["14px", { "lineHeight": "20px", "letterSpacing": "0.02em", "fontWeight": "500" }],
+                        "display-lg": ["48px", { "lineHeight": "56px", "letterSpacing": "-0.02em", "fontWeight": "800" }],
+                        "label-sm": ["12px", { "lineHeight": "16px", "letterSpacing": "0.05em", "fontWeight": "500" }],
+                        "body-md": ["16px", { "lineHeight": "24px", "fontWeight": "400" }],
+                        "body-lg": ["18px", { "lineHeight": "28px", "fontWeight": "400" }],
+                        "body-sm": ["14px", { "lineHeight": "20px", "fontWeight": "400" }]
+                    }
+                }
+            }
+        }
+    </script>
 </head>
-<body>
-    <div class="glow-bg"></div>
-    
-    <nav>
-        <div class="logo">
-            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                <rect x="4" y="3" width="16" height="16" rx="2" ry="2"></rect>
-                <path d="M4 11h16"></path>
-                <path d="M12 3v8"></path>
-                <path d="M8 19l-2 3"></path>
-                <path d="M16 19l2 3"></path>
-                <path d="M8 15h.01"></path>
-                <path d="M16 15h.01"></path>
-            </svg>
-            Rail<span>Kiraya</span>
+<body class="bg-surface text-on-surface font-body-md antialiased selection:bg-primary-container selection:text-on-primary-container">
+<!-- TopNavBar -->
+<nav class="bg-surface flex justify-between items-center w-full px-margin-desktop max-w-7xl mx-auto h-20 docked full-width top-0 shadow-sm z-50 sticky transition-all duration-300">
+<div class="font-headline-md text-headline-md font-bold text-primary">
+            Rail Kiraya
         </div>
-        <a href="#download" class="btn btn-secondary" style="padding: 0.5rem 1.5rem; font-size: 0.9rem;">Get App</a>
-    </nav>
+<div class="hidden md:flex gap-lg items-center">
+<a class="text-primary font-bold border-b-2 border-primary pb-1 font-body-md text-body-md hover:text-primary transition-colors duration-200 active:scale-95 transition-transform" href="#">Features</a>
+<a class="text-on-surface-variant font-body-md text-body-md hover:text-primary transition-colors duration-200 active:scale-95 transition-transform" href="privacy.html">Privacy</a>
+<a class="text-on-surface-variant font-body-md text-body-md hover:text-primary transition-colors duration-200 active:scale-95 transition-transform" href="terms.html">Terms</a>
+</div>
+<button class="bg-primary text-on-primary font-label-md text-label-md px-lg py-sm rounded-lg hover:bg-on-primary-fixed-variant transition-colors duration-200 shadow-[0_4px_20px_rgba(103,58,183,0.08)]">
+            Get App
+        </button>
+</nav>
+<main class="max-w-7xl mx-auto px-margin-desktop py-2xl space-y-2xl">
+<!-- Hero Section -->
+<header class="text-center max-w-3xl mx-auto space-y-md">
+<h1 class="font-display-lg text-display-lg text-on-surface tracking-tight">Precision tools for modern travel.</h1>
+<p class="font-body-lg text-body-lg text-on-surface-variant">
+                Rail Kiraya simplifies complex ticketing calculations instantly. Designed with an unwavering commitment to user privacy and offline reliability.
+            </p>
+</header>
+<!-- Bento Grid: Core Calculators -->
+<section class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-md">
+<!-- Standard Fare -->
+<div class="lg:col-span-2 bg-surface-container-lowest border border-surface-variant rounded-xl p-lg shadow-[0_4px_20px_rgba(103,58,183,0.08)] hover:shadow-[0_12px_32px_rgba(103,58,183,0.12)] transition-shadow group relative overflow-hidden">
+<div class="absolute -right-12 -top-12 w-48 h-48 bg-secondary-container rounded-full opacity-50 blur-3xl group-hover:bg-primary-container transition-colors duration-500"></div>
+<div class="flex items-start gap-md relative z-10">
+<div class="p-sm bg-secondary-container rounded-lg text-primary">
+<span class="material-symbols-outlined" data-icon="calculate" data-weight="fill" style="font-variation-settings: 'FILL' 1;">calculate</span>
+</div>
+<div>
+<h3 class="font-headline-md text-headline-md text-on-surface mb-xs">Standard Fare</h3>
+<p class="font-body-md text-body-md text-on-surface-variant">Instantly compute base ticket costs across complex routing networks. Supports multi-zone logic, peak/off-peak variations, and custom concession models.</p>
+</div>
+</div>
+</div>
+<!-- Difference Fare -->
+<div class="bg-surface-container-lowest border border-surface-variant rounded-xl p-lg shadow-[0_4px_20px_rgba(103,58,183,0.08)] hover:shadow-[0_12px_32px_rgba(103,58,183,0.12)] transition-shadow">
+<div class="flex flex-col h-full gap-md">
+<div class="p-sm bg-secondary-container rounded-lg text-primary w-fit">
+<span class="material-symbols-outlined" data-icon="swap_horiz">swap_horiz</span>
+</div>
+<div>
+<h3 class="font-headline-md text-headline-md text-on-surface mb-xs">Difference Fare</h3>
+<p class="font-body-md text-body-md text-on-surface-variant">Calculate exact upgrade or downgrade costs when altering existing itineraries on the fly.</p>
+</div>
+</div>
+</div>
+<!-- Excess Fare -->
+<div class="bg-surface-container-lowest border border-surface-variant rounded-xl p-lg shadow-[0_4px_20px_rgba(103,58,183,0.08)] hover:shadow-[0_12px_32px_rgba(103,58,183,0.12)] transition-shadow">
+<div class="flex flex-col h-full gap-md">
+<div class="p-sm bg-secondary-container rounded-lg text-primary w-fit">
+<span class="material-symbols-outlined" data-icon="receipt_long">receipt_long</span>
+</div>
+<div>
+<h3 class="font-headline-md text-headline-md text-on-surface mb-xs">Excess Fare</h3>
+<p class="font-body-md text-body-md text-on-surface-variant">Manage overrides, penalty fares, and route-deviation charges with predefined compliant tariffs.</p>
+</div>
+</div>
+</div>
+<!-- Luggage Fare -->
+<div class="lg:col-span-2 bg-surface-container-lowest border border-surface-variant rounded-xl p-lg shadow-[0_4px_20px_rgba(103,58,183,0.08)] hover:shadow-[0_12px_32px_rgba(103,58,183,0.12)] transition-shadow relative overflow-hidden">
+<div class="absolute -left-12 -bottom-12 w-48 h-48 bg-primary-fixed-dim rounded-full opacity-30 blur-3xl"></div>
+<div class="flex items-start gap-md relative z-10 h-full items-center">
+<div class="p-sm bg-secondary-container rounded-lg text-primary shrink-0">
+<span class="material-symbols-outlined" data-icon="luggage">luggage</span>
+</div>
+<div>
+<h3 class="font-headline-md text-headline-md text-on-surface mb-xs">Luggage Fare</h3>
+<p class="font-body-md text-body-md text-on-surface-variant">Factor in oversized, overweight, or special-item baggage costs. Includes predefined dimensional checks and seasonal volume pricing logic.</p>
+</div>
+</div>
+</div>
+</section>
 
-    <main class="hero">
-        <div class="tagline">v1.0 Early Access Beta</div>
-        <h1>The Ultimate Fare Calculator</h1>
-        <p class="subtitle">Instantly compute precise standard fares, route differences, and luggage penalties with our cutting-edge offline engine.</p>
-        
-        <div class="cta-container">
-            <a href="#download" class="btn btn-primary">Download APK</a>
-            <a href="#features" class="btn btn-secondary">Explore Features</a>
-        </div>
-    </main>
+<!-- Bento Grid: Why Rail Kiraya -->
+<section class="py-2xl max-w-7xl mx-auto">
+<div class="text-center mb-xl">
+<h2 class="font-headline-lg text-headline-lg-mobile md:text-headline-lg text-on-surface mb-sm">Why Rail Kiraya?</h2>
+<p class="font-body-md text-body-md text-on-surface-variant">Built for precision, designed for privacy.</p>
+</div>
+<div class="grid grid-cols-1 md:grid-cols-12 gap-gutter">
+<!-- Zero Data -->
+<div class="md:col-span-8 bg-surface border border-outline-variant rounded-xl p-lg shadow-[0_4px_20px_rgba(103,58,183,0.08)] flex flex-col justify-between">
+<div>
+<span class="material-symbols-outlined text-[32px] text-primary-container mb-sm">no_accounts</span>
+<h3 class="font-headline-md text-headline-md text-on-surface mb-xs">Zero Data Collection</h3>
+<p class="font-body-md text-body-md text-on-surface-variant max-w-md">We don't track your searches, save your routes, or require an account. Rail Kiraya operates in a strict data void.</p>
+</div>
+<div class="mt-lg h-48 bg-surface-container-low rounded-lg border border-outline-variant relative overflow-hidden flex items-center justify-center">
+<span class="font-label-md text-label-md text-outline">Interactive Privacy Visualization</span>
+</div>
+</div>
+<!-- Fast -->
+<div class="md:col-span-4 bg-primary-container text-on-primary rounded-xl p-lg shadow-[0_4px_20px_rgba(103,58,183,0.08)] flex flex-col">
+<span class="material-symbols-outlined text-[32px] mb-sm">bolt</span>
+<h3 class="font-headline-md text-headline-md mb-xs">Instant Calculation</h3>
+<p class="font-body-md text-body-md opacity-90 mb-auto">Complex routing algorithms execute locally in milliseconds.</p>
+<div class="mt-lg flex justify-end">
+<span class="material-symbols-outlined text-[64px] opacity-20">calculate</span>
+</div>
+</div>
+</div>
+</section>
 
-    <section id="features" class="features">
-        <div class="feature-card">
-            <div class="feature-icon">⚡</div>
-            <h3>Instant Offline Metrics</h3>
-            <p>Our graph-based engine runs natively on your device, providing lightning-fast distance and fare calculations without needing internet.</p>
-        </div>
-        <div class="feature-card">
-            <div class="feature-icon">🔀</div>
-            <h3>Via Routes Support</h3>
-            <p>Automatically detects when direct routes are unavailable and suggests via-corridors using our shortest-path algorithm.</p>
-        </div>
-        <div class="feature-card">
-            <div class="feature-icon">🧳</div>
-            <h3>Luggage Penalties</h3>
-            <p>Calculate exact excess baggage fees instantly based on class limits and marginal weight allowances.</p>
-        </div>
-    </section>
-
-    <footer>
-        <p>&copy; 2026 Rail Kiraya. Built for absolute precision.</p>
-    </footer>
-</body>
-</html>
+<!-- Foundation Section: Privacy & Offline -->
+<section class="grid grid-cols-1 lg:grid-cols-2 gap-xl items-stretch pt-xl border-t border-surface-container-high">
+<!-- Privacy Engine -->
+<div class="bg-primary text-on-primary rounded-xl p-xl flex flex-col justify-between overflow-hidden relative shadow-[0_12px_32px_rgba(103,58,183,0.2)]">
+<div class="absolute top-0 right-0 w-64 h-64 bg-on-primary-fixed-variant rounded-bl-full opacity-50"></div>
+<div class="relative z-10 mb-xl">
+<span class="material-symbols-outlined text-display-lg mb-md" data-icon="shield_lock" data-weight="fill" style="font-variation-settings: 'FILL' 1;">shield_lock</span>
+<h2 class="font-headline-lg text-headline-lg mb-sm">Privacy Engine</h2>
+<p class="font-body-lg text-body-lg text-primary-fixed opacity-90">
+                        No telemetry. No tracking. No cloud processing of queries. Your itinerary and calculation data never leave the device. Rail Kiraya is built on a strict zero-data-collection mandate, ensuring enterprise-grade confidentiality for every user.
+                    </p>
+</div>
+<div class="flex gap-sm flex-wrap relative z-10">
+<span class="px-sm py-xs bg-on-primary-fixed rounded text-on-primary font-label-sm text-label-sm">Zero Telemetry</span>
+<span class="px-sm py-xs bg-on-primary-fixed rounded text-on-primary font-label-sm text-label-sm">Local Storage</span>
+<span class="px-sm py-xs bg-on-primary-fixed rounded text-on-primary font-label-sm text-label-sm">GDPR Compliant by Design</span>
+</div>
+</div>
+<!-- Offline Core -->
+<div class="bg-surface-container-low rounded-xl p-xl border border-surface-variant flex flex-col justify-center">
+<div class="flex items-center gap-md mb-md">
+<div class="w-12 h-12 rounded-full bg-secondary-container flex items-center justify-center text-primary">
+<span class="material-symbols-outlined" data-icon="offline_bolt" data-weight="fill" style="font-variation-settings: 'FILL' 1;">offline_bolt</span>
+</div>
+<h2 class="font-headline-lg text-headline-lg text-on-surface">Offline Core</h2>
+</div>
+<p class="font-body-lg text-body-lg text-on-surface-variant mb-lg">
+                     Functionality doesn't stop when the signal drops. Rail Kiraya's localized database structure means every calculation, tariff rule, and zone map is instantly accessible in tunnels, remote stations, or deep underground. 
+                 </p>
+<div class="bg-surface-container-lowest border border-surface-variant rounded-lg p-md">
+<p class="font-label-md text-label-md text-on-surface font-bold mb-xs">Next Sync Required:</p>
+<div class="flex items-center gap-sm text-tertiary-container">
+<span class="material-symbols-outlined text-sm" data-icon="check_circle">check_circle</span>
+<span class="font-body-sm text-body-sm">Database up to date (Valid for 30 days)</span>
+</div>
+</div>
+</div>
+</section>
+</main>
+<!-- Footer -->
+<footer class="bg-surface-container-low w-full border-t border-surface-variant">
+<div class="flex flex-col md:flex-row justify-between items-center w-full px-margin-desktop py-lg max-w-7xl mx-auto gap-md">
+<div class="font-headline-md text-headline-md font-bold text-primary">
+                Rail Kiraya
+            </div>
+<div class="flex flex-wrap gap-md justify-center">
+<a class="text-on-surface-variant font-body-sm text-body-sm hover:text-primary underline transition-all opacity-80 hover:opacity-100" href="#">Features</a>
+<a class="text-on-surface-variant font-body-sm text-body-sm hover:text-primary underline transition-all opacity-80 hover:opacity-100" href="#">Privacy Policy</a>
+<a class="text-on-surface-variant font-body-sm text-body-sm hover:text-primary underline transition-all opacity-80 hover:opacity-100" href="terms.html">Terms of Use</a>
+<a class="text-on-surface-variant font-body-sm text-body-sm hover:text-primary underline transition-all opacity-80 hover:opacity-100" href="#">Support</a>
+</div>
+<div class="text-on-surface-variant font-body-sm text-body-sm">
+                © 2024 Rail Kiraya. All rights reserved.
+            </div>
+</div>
+</footer>
+</body></html>
